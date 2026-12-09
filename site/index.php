@@ -5187,6 +5187,33 @@ BANK.relations=[
  AQ("rel-egal","r","Chap. 3 · Équivalence et ordre",`L'égalité dans un ensemble E est…`,["à la fois une équivalence et un ordre","seulement une équivalence","seulement un ordre","ni une équivalence ni un ordre"],`Elle est réflexive, symétrique, antisymétrique et transitive : les deux à la fois (ordre partiel dès que E a 2 éléments).`)
 ];
 
+BANK.cong=[
+ AQ("cg-def","d","Congruences · Définition",`a ≡ b [n] signifie…`,["n divise a − b","a divise b − n","a et b divisent n","a − b divise n"],`a ≡ b [n] ⇔ n | a − b ⇔ il existe k ∈ ℤ tel que a = b + kn.`),
+ AQ("cg-v1","d","Congruences · Définition",`Laquelle est vraie ?`,["−3 ≡ 4 [7]","20 ≡ 6 [8]","17 ≡ 3 [5]","10 ≡ 1 [4]"],`−3 − 4 = −7 est un multiple de 7. Les autres : 20 − 6 = 14 (pas multiple de 8), 17 − 3 = 14 (pas de 5), 10 − 1 = 9 (pas de 4).`),
+ AQ("cg-neg","d","Congruences · Reste",`Reste de −13 dans la division par 5 ?`,["2","3","−3","−2"],`On ajoute des multiples de 5 : −13 + 15 = 2, et −13 = 5 × (−3) + 2. −3 est un représentant, mais un reste est toujours entre 0 et 4.`),
+ AQ("cg-m1","d","Congruences · Reste",`−1 est congru à quoi modulo 7 ?`,["6","1","0","−6"],`−1 + 7 = 6. De façon générale −1 ≡ n − 1 [n].`),
+ AQ("cg-cl","d","Congruences · Classes",`Combien y a-t-il de classes d'équivalence pour la congruence modulo n ?`,["n","n − 1","n + 1","une infinité"],`Une classe par reste possible : 0, 1, …, n − 1, soit n classes (ℤ/nℤ).`),
+ AQ("cg-eq","d","Congruences · Classes",`La congruence modulo n est une relation…`,["d'équivalence","d'ordre","ni l'un ni l'autre","d'ordre total"],`Réflexive (n | 0), symétrique, transitive (a − c = (a − b) + (b − c)). Pas antisymétrique : 1 ≡ 8 [7] et 8 ≡ 1 [7] avec 1 ≠ 8.`),
+ AQ("cg-cl3","d","Congruences · Classes",`Modulo 3, quelle classe contient −4 ?`,["2̄ = {…, −1, 2, 5, …}","1̄ = {…, −2, 1, 4, …}","0̄ = {…, −3, 0, 3, …}","aucune"],`−4 + 6 = 2, donc −4 ≡ 2 [3].`),
+ AQ("cg-op","d","Congruences · Opérations",`Si a ≡ b [n] et c ≡ d [n], laquelle est FAUSSE en général ?`,["a / c ≡ b / d [n]","a + c ≡ b + d [n]","ac ≡ bd [n]","a⁵ ≡ b⁵ [n]"],`On peut additionner, soustraire, multiplier et élever à une puissance, mais pas diviser.`),
+ AQ("cg-div","d","Congruences · Pièges",`2 × 3 ≡ 2 × 8 [10]. Peut-on en déduire 3 ≡ 8 [10] ?`,["Non, on ne simplifie pas une congruence","Oui, on divise par 2","Oui car 2 ≠ 0","Non car 3 > 2"],`6 ≡ 16 [10] est vrai, mais 8 − 3 = 5 n'est pas multiple de 10. On ne divise pas (sauf par un nombre premier avec n).`),
+ AQ("cg-exp","d","Congruences · Pièges",`Pour calculer 2¹⁰ mod 7, peut-on remplacer l'exposant 10 par 10 mod 7 = 3 ?`,["Non : 2¹⁰ ≡ 2 mais 2³ ≡ 1 [7]","Oui, toujours","Oui car 7 est premier","Seulement si 10 > 7"],`L'exposant se réduit avec le cycle des puissances (ici 2³ ≡ 1, cycle 3 : 10 = 3 × 3 + 1, donc 2¹⁰ ≡ 2), pas modulo n.`),
+ AQ("cg-zero","d","Congruences · Pièges",`Modulo 10, peut-on avoir ab ≡ 0 avec a ≢ 0 et b ≢ 0 ?`,["Oui, par exemple 2 × 5","Non, jamais","Seulement si a = b","Seulement modulo un nombre premier"],`2 × 5 = 10 ≡ 0 [10]. Modulo un nombre non premier, un produit peut être nul sans qu'aucun facteur le soit.`),
+ AQ("cg-2100","d","Congruences · Puissances",`Reste de 2¹⁰⁰ par 7 ?`,["2","1","4","3"],`2³ = 8 ≡ 1 [7]. 100 = 3 × 33 + 1, donc 2¹⁰⁰ = (2³)³³ × 2 ≡ 2.`),
+ AQ("cg-3p","d","Congruences · Puissances",`Reste de 3²⁰²⁶ par 5 ?`,["4","1","3","2"],`3⁴ = 81 ≡ 1 [5]. 2026 = 4 × 506 + 2, donc 3²⁰²⁶ ≡ 3² = 9 ≡ 4.`),
+ AQ("cg-47","d","Congruences · Puissances",`Reste de 47¹⁰⁰ par 6 ?`,["1","5","−1","0"],`47 = 48 − 1 ≡ −1 [6], donc 47¹⁰⁰ ≡ (−1)¹⁰⁰ = 1.`),
+ AQ("cg-last","d","Congruences · Puissances",`Dernier chiffre de 7²⁰²⁶ ?`,["9","7","3","1"],`Modulo 10 : 7, 9, 3, 1 puis ça recommence (cycle 4). 2026 = 4 × 506 + 2 → 7² = 49 → 9.`),
+ AQ("cg-sq4","d","Congruences · Tableaux de restes",`Quels restes peut avoir un carré n² modulo 4 ?`,["0 ou 1","0, 1, 2 ou 3","1 seulement","0 ou 2"],`n ≡ 0, 1, 2, 3 donne n² ≡ 0, 1, 4 ≡ 0, 9 ≡ 1. Donc 0 ou 1.`),
+ AQ("cg-2c","d","Congruences · Tableaux de restes",`Pourquoi 2027 n'est-il pas une somme de deux carrés ?`,["Car 2027 ≡ 3 [4] et a² + b² ≡ 0, 1 ou 2 [4]","Car 2027 est premier","Car 2027 est impair","Il en est une"],`Les carrés sont ≡ 0 ou 1 [4], donc une somme de deux carrés ≡ 0, 1 ou 2. Or 2027 = 4 × 506 + 3.`),
+ AQ("cg-np","d","Congruences · Tableaux de restes",`Pour montrer que n(n + 1) est pair pour tout n, on fait un tableau…`,["modulo 2, avec n ≡ 0 et n ≡ 1","modulo n","avec n = 1, 2, 3","modulo 4 seulement"],`Deux cas : n ≡ 0 donne 0 × 1 ≡ 0, n ≡ 1 donne 1 × 2 ≡ 0 [2]. Dans les deux cas c'est pair.`),
+ AQ("cg-n21","d","Congruences · Tableaux de restes",`n² + 1 modulo 3 peut valoir…`,["1 ou 2, jamais 0","0, 1 ou 2","0 seulement","2 seulement"],`n² ≡ 0, 1, 1 [3], donc n² + 1 ≡ 1, 2, 2 : n² + 1 n'est jamais divisible par 3.`),
+ AQ("cg-c9","d","Congruences · Critères",`Pourquoi un nombre est-il congru à la somme de ses chiffres modulo 9 ?`,["Car 10 ≡ 1 [9], donc 10ᵏ ≡ 1","Car 9 est impair","Car 10 ≡ 0 [9]","Car 9 = 3²"],`N = a₀ + a₁ × 10 + a₂ × 10² + … ≡ a₀ + a₁ + a₂ + … [9].`),
+ AQ("cg-c11","d","Congruences · Critères",`7 425 est-il divisible par 11 ?`,["Oui : 5 − 2 + 4 − 7 = 0","Non : 7 + 4 + 2 + 5 = 18","Non, car il finit par 5","Oui, car 7 + 4 = 11"],`10 ≡ −1 [11] : on fait la somme alternée en partant de la droite. 5 − 2 + 4 − 7 = 0, donc 11 | 7 425 (= 11 × 675).`),
+ AQ("cg-c4","d","Congruences · Critères",`Pour savoir si N est divisible par 4, on regarde…`,["le nombre formé par ses 2 derniers chiffres","la somme de ses chiffres","son dernier chiffre seulement","la somme alternée"],`100 ≡ 0 [4], donc N ≡ (2 derniers chiffres) [4].`),
+ AQ("cg-lin","d","Congruences · Équations",`Solutions de 3x ≡ 2 [7] ?`,["x ≡ 3 [7]","x ≡ 2 [7]","x ≡ 5 [7]","aucune"],`3 × 3 = 9 ≡ 2 [7]. On peut aussi multiplier par l'inverse de 3 : 3 × 5 = 15 ≡ 1, donc x ≡ 5 × 2 = 10 ≡ 3.`),
+ AQ("cg-3n","d","Congruences · Preuves",`Pourquoi 7 | 3²ⁿ − 2ⁿ pour tout n ?`,["Car 3² = 9 ≡ 2 [7], donc 9ⁿ ≡ 2ⁿ","Car 3 et 2 sont premiers","Car 3²ⁿ est impair","Par récurrence seulement"],`3²ⁿ = 9ⁿ ≡ 2ⁿ [7], donc 3²ⁿ − 2ⁿ ≡ 0 [7].`)
+];
+
 BANK.divis=[
  AQ("div-def","d","Chap. 4 · Division euclidienne",`Division euclidienne de a par b (b ≠ 0) : a = bq + r avec…`,["0 ≤ r &lt; |b|","0 ≤ r ≤ |b|","−|b| &lt; r &lt; |b|","0 &lt; r &lt; b"],`Le reste est positif ou nul et strictement plus petit que |b|. C'est ce qui rend (q, r) unique.`),
  AQ("div-neg","d","Chap. 4 · Division euclidienne",`Division euclidienne de −35 par 12 :`,["−35 = 12 × (−3) + 1","−35 = 12 × (−2) − 11","−35 = 12 × (−2) + 11","−35 = 12 × 3 + 1"],`Le reste doit être entre 0 et 11. 12 × (−3) = −36 et −35 − (−36) = 1. La 2ᵉ écriture est juste mais le reste −11 est interdit.`),
@@ -5326,6 +5353,28 @@ Object.assign(GEN,{
   const par=x=>x<0?`(${frn(x)})`:frn(x);
   return {id:"g-div-eu",type:"mcq",noInterp:true,kind:"Division euclidienne",q:`Division euclidienne de <b>${frn(a)}</b> par <b>${frn(b)}</b> : a = bq + r avec 0 ≤ r &lt; |b|. Que valent q et r ?`,...res,
    expl:`${frn(a)} = ${par(b)} × ${par(q)} + ${r}, et 0 ≤ ${r} &lt; ${B}. ${a<0&&rt!==0?`Piège : ${par(b)} × ${par(qt)} + ${par(rt)} est une égalité vraie, mais le reste ${frn(rt)} est négatif : on change q d'un cran pour avoir un reste positif.`:`Le reste est toujours positif ou nul et plus petit que |b|.`}`}},
+ congRest(){const n=ri(4,13);let a=ri(20,500);if(rnd(2))a=-a;const r=((a%n)+n)%n;const ds=[String(a%n),String(n-r),String(Math.abs(a)%n),String((r+1)%n)].map(frn);for(let i=0;i<n;i++)ds.push(String(i));
+  return {id:"g-cg-rest",type:"mcq",noInterp:true,kind:"Congruences · Reste",q:`Reste de <b>${frn(a)}</b> modulo <b>${n}</b> (le r tel que ${frn(a)} ≡ r [${n}] et 0 ≤ r &lt; ${n}) ?`,...chs(String(r),ds),
+   expl:`${frn(a)} = ${n} × ${(a-r)/n<0?`(${frn((a-r)/n)})`:(a-r)/n} + ${r}, et 0 ≤ ${r} &lt; ${n}.${a<0?` Astuce : on ajoute des multiples de ${n} à ${frn(a)} jusqu'à tomber entre 0 et ${n-1}. Le reste n'est jamais négatif.`:``}`}},
+ congPow(){const pw=(b,e,m)=>{let r=1;b%=m;for(let i=0;i<e;i++)r=r*b%m;return r};const gcd=(x,y)=>y?gcd(y,x%y):x;
+  for(;;){const n=[5,7,9,10,11,13][rnd(6)];const a=ri(2,n-1);if(gcd(a,n)!==1)continue;let p=1;while(pw(a,p,n)!==1)p++;if(p<2)continue;
+   const A=a+n*ri(0,4),k=ri(25,2030),q=Math.floor(k/p),r=k%p,ans=pw(a,r,n);const seq=[];for(let i=1;i<=p;i++)seq.push(`${a}${supN(i)} ≡ ${pw(a,i,n)}`);
+   const ds=[pw(a,k%n,n),pw(a,(r+1)%p,n),pw(a,(r+p-1)%p,n),(ans+1)%n,1,a].map(String);for(let i=0;i<n;i++)ds.push(String(i));
+   return {id:"g-cg-pow",type:"mcq",noInterp:true,kind:"Congruences · Puissances",q:`Reste de <b>${A}${supN(k)}</b> dans la division par <b>${n}</b> ?`,...chs(String(ans),ds),
+    expl:`${A!==a?`${A} ≡ ${a} [${n}], donc on calcule ${a}${supN(k)}. `:``}Puissances modulo ${n} : ${seq.join(", ")}. Le cycle a pour longueur ${p}. ${k} = ${p} × ${q} + ${r}, donc ${a}${supN(k)} = (${a}${supN(p)})${supN(q)} × ${a}${supN(r)} ≡ ${a}${supN(r)} ≡ <b>${ans}</b> [${n}].`}}},
+ congTrue(){const n=ri(3,12);const mk=ok=>{const b=ri(-20,40),k=ri(1,6)*(rnd(2)?1:-1);const a=b+n*k+(ok?0:ri(1,n-1));return {s:`${frn(a)} ≡ ${frn(b)} [${n}]`,a,b}};
+  const g=mk(true);const fs=[];while(fs.length<3){const f=mk(false);if(f.s!==g.s&&!fs.includes(f.s))fs.push(f.s)}
+  return {id:"g-cg-true",type:"mcq",noInterp:true,kind:"Congruences · Définition",q:`Laquelle de ces congruences est <b>vraie</b> ?`,...chs(g.s,fs),
+   expl:`${frn(g.a)} − ${g.b<0?`(${frn(g.b)})`:g.b} = ${frn(g.a-g.b)} = ${n} × ${(g.a-g.b)/n<0?`(${frn((g.a-g.b)/n)})`:(g.a-g.b)/n} : c'est un multiple de ${n}. Pour les autres, la différence n'est pas un multiple de ${n}.`}},
+ congLin(){const n=[5,7,11,13][rnd(4)];const c=ri(2,n-1),x=ri(1,n-1),d=c*x%n;let inv=1;while(c*inv%n!==1)inv++;const L=v=>`x ≡ ${v} [${n}]`;
+  const ds=[d,(n-x)%n,inv,(x+1)%n,(x+n-1)%n,c].concat([...Array(n).keys()]).filter(v=>v!==x).map(L);
+  return {id:"g-cg-lin",type:"mcq",noInterp:true,kind:"Congruences · Équations",q:`Résoudre <b>${c}x ≡ ${d} [${n}]</b>.`,...chs(L(x),ds),
+   expl:`L'inverse de ${c} modulo ${n} est ${inv} (${c} × ${inv} = ${c*inv} ≡ 1). On multiplie par ${inv} : x ≡ ${inv} × ${d} = ${inv*d} ≡ <b>${x}</b> [${n}]. Vérification : ${c} × ${x} = ${c*x} ≡ ${d}.`}},
+ congDigit(){const m=[9,11][rnd(2)];const N=ri(10000,999999);const dg=String(N).split("").map(Number);let expl;
+  if(m===11){const rev=dg.slice().reverse();const alt=rev.reduce((s,v,i)=>s+(i%2?-v:v),0);expl=`10 ≡ −1 [11] : somme alternée en partant de la droite, ${rev.map((v,i)=>(i?(i%2?" − ":" + "):"")+v).join("")} = ${frn(alt)} ≡ <b>${((alt%11)+11)%11}</b> [11].`}
+  else{const s=dg.reduce((a,b)=>a+b,0);expl=`10 ≡ 1 [${m}], donc N ≡ somme des chiffres : ${dg.join(" + ")} = ${s} ≡ <b>${s%m}</b> [${m}].`}
+  const r=N%m;const ds=[];for(let i=0;i<m;i++)ds.push(String(i));
+  return {id:"g-cg-digit",type:"mcq",noInterp:true,kind:"Congruences · Critères",q:`Sans poser la division : reste de <b>${fmtN(N)}</b> par <b>${m}</b> ?`,...chs(String(r),shuffle(ds)),expl}},
  primeFact(){const {n,fs}=mkFact(20000);const good=factStr(fs);const ds=[];
   fs.forEach((x,i)=>{ds.push(factStr(fs.map((y,k)=>k===i?[y[0],y[1]+1]:y)));if(x[1]>1)ds.push(factStr(fs.map((y,k)=>k===i?[y[0],y[1]-1]:y)))});
   if(fs.length>1)ds.push(factStr([[fs[0][0],fs[1][1]],[fs[1][0],fs[0][1]]].concat(fs.slice(2))));
@@ -5352,9 +5401,12 @@ function mkFact(max){for(;;){const ps=shuffle([2,3,5,7,11,13]).slice(0,ri(2,3)).
 const DECKS2=[
  {key:"devoir2c",tag:"Chap. 3 + 4",title:"Relations et divisibilité",desc:"Questions de cours des chapitres 3 et 4, avec des calculs générés",bank:()=>BANK.relations.concat(BANK.divis),gens:["relProps","relCount","eqClasses","divEucl","primeFact","nbDiv","listDiv"]},
  {key:"relations",tag:"Chapitre 3",title:"Relations binaires",desc:"Définition, nombre de relations, propriétés, équivalence, ordre",bank:()=>BANK.relations,gens:["relProps","relCount","eqClasses"]},
- {key:"divis",tag:"Chapitre 4",title:"Divisibilité dans ℤ",desc:"Division euclidienne, diviseurs, nombres premiers, décomposition",bank:()=>BANK.divis,gens:["divEucl","primeFact","nbDiv","listDiv"]}];
+ {key:"divis",tag:"Chapitre 4",title:"Divisibilité dans ℤ",desc:"Division euclidienne, diviseurs, nombres premiers, décomposition",bank:()=>BANK.divis,gens:["divEucl","primeFact","nbDiv","listDiv"]},
+ {key:"cong",tag:"Congruences",title:"Congruences modulo n",desc:"Définition, restes, opérations, pièges, puissances, tableaux de restes, critères",bank:()=>BANK.cong,gens:["congRest","congPow","congTrue","congLin","congDigit"]}];
 const DEVOIR2={key:"devoir2",tag:"Spécial devoir 2",title:"Devoir 2 : relations & divisibilité",desc:"12 questions des chapitres 3 et 4 mélangés, comme au devoir",bank:()=>BANK.relations.concat(BANK.divis),gens:["relProps","relProps","eqClasses","divEucl","primeFact","nbDiv","listDiv","relCount"],n:12};
 const GENDECKS2=[
+ {key:"g-cpow",tag:"Générées",title:"Reste de aᵏ modulo n",desc:"Trouver le cycle des puissances, puis diviser l'exposant",gens:["congPow"]},
+ {key:"g-cmix",tag:"Générées",title:"Congruences en vrac",desc:"Restes (même négatifs), vrai/faux, équations cx ≡ d, critères 3, 9, 11",gens:["congRest","congTrue","congLin","congDigit","congPow"]},
  {key:"g-relp",tag:"Générées",title:"Propriétés d'une relation",desc:"Réflexive, symétrique, transitive, antisymétrique, avec le contre-exemple",gens:["relProps"]},
  {key:"g-relc",tag:"Générées",title:"Compter les relations",desc:"2 puissance (Card A × Card B), et les applications",gens:["relCount"]},
  {key:"g-eqc",tag:"Générées",title:"Classes d'équivalence",desc:"Même reste, même première lettre…",gens:["eqClasses"]},
