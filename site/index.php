@@ -1178,6 +1178,123 @@ pre.sh.ps{background:#012456;color:#eef2ff}pre.sh.fed{background:#2b2b2b;color:#
     </article>
   </section>
 
+  <!-- ============ COURS CONGRUENCES ============ -->
+  <section id="tab-cg" role="tabpanel" hidden>
+    <article class="sheet fiche" data-doc="cg">
+      <h2>Congruences modulo n</h2>
+      <p class="muted">Suite du chapitre 4 : on ne garde que le reste. Ça sert pour les restes de grandes puissances, les preuves « pour tout n » et les critères de divisibilité.</p>
+
+      <h3>1. Définition</h3>
+      <div class="box def">Soit n ∈ ℕ, n ≥ 2, et a, b ∈ ℤ. On dit que <b>a est congru à b modulo n</b>, et on écrit <span class="f">a ≡ b [n]</span> (ou a ≡ b (mod n)), si
+        <span class="f">n | a − b</span>, c'est-à-dire s'il existe k ∈ ℤ tel que <span class="f">a = b + kn</span>.</div>
+      <div class="tscroll"><table class="tt">
+        <tr><th>Affirmation</th><th>Calcul a − b</th><th>Vrai ?</th></tr>
+        <tr><td class="f">17 ≡ 2 [5]</td><td>17 − 2 = 15 = 5 × 3</td><td>oui</td></tr>
+        <tr><td class="f">−3 ≡ 4 [7]</td><td>−3 − 4 = −7 = 7 × (−1)</td><td>oui</td></tr>
+        <tr><td class="f">38 ≡ 14 [12]</td><td>38 − 14 = 24 = 12 × 2</td><td>oui (38 h = 14 h sur l'horloge)</td></tr>
+        <tr><td class="f">20 ≡ 6 [8]</td><td>20 − 6 = 14, 8 ∤ 14</td><td>non</td></tr>
+        <tr><td class="f">a ≡ 0 [n]</td><td>n | a</td><td>« a est un multiple de n »</td></tr>
+      </table></div>
+
+      <h3>2. Lien avec le reste de la division euclidienne</h3>
+      <div class="box def"><b>a ≡ b [n] ⇔ a et b ont le même reste</b> dans la division euclidienne par n.<br>
+        En particulier, si a = nq + r avec 0 ≤ r &lt; n, alors <span class="f">a ≡ r [n]</span> : tout entier est congru à son reste, qui est l'un des n nombres 0, 1, …, n − 1.</div>
+      <p>Pour un <b>a négatif</b>, on ajoute des multiples de n jusqu'à tomber entre 0 et n − 1 :</p>
+      <ul>
+        <li>−13 modulo 5 : −13 + 15 = 2, donc <span class="f">−13 ≡ 2 [5]</span> (et −13 = 5 × (−3) + 2).</li>
+        <li>−1 ≡ n − 1 [n] : par exemple −1 ≡ 6 [7] et −1 ≡ 9 [10].</li>
+        <li>−2013 modulo 7 : 2013 ≡ 4, donc −2013 ≡ −4 ≡ −4 + 7 = <b>3</b> [7].</li>
+      </ul>
+      <div class="box trap">Le reste n'est jamais négatif : −13 ≡ −3 [5] est une congruence vraie, mais « le reste de −13 par 5 » vaut <b>2</b>, pas −3. Par contre, dans un calcul, utiliser un représentant négatif (comme −1) est souvent plus simple.</div>
+
+      <h3>3. Relation d'équivalence et classes</h3>
+      <p>La congruence modulo n est une <b>relation d'équivalence</b> dans ℤ (lien avec le chapitre 3) :</p>
+      <ul>
+        <li><b>Réflexive</b> : a − a = 0 et n | 0, donc a ≡ a [n].</li>
+        <li><b>Symétrique</b> : si n | a − b alors n | b − a = −(a − b).</li>
+        <li><b>Transitive</b> : si n | a − b et n | b − c alors n | (a − b) + (b − c) = a − c.</li>
+      </ul>
+      <div class="box def">Il y a exactement <b>n classes</b>, une par reste : <span class="f">0̄, 1̄, …, (n−1)̄</span>. L'ensemble des classes se note <b>ℤ/nℤ</b>.</div>
+      <div class="box exm">Modulo 3 : 0̄ = {…, −6, −3, 0, 3, 6, …} · 1̄ = {…, −5, −2, 1, 4, 7, …} · 2̄ = {…, −4, −1, 2, 5, 8, …}.<br>
+        Ces 3 classes forment une partition de ℤ : chaque entier est dans une et une seule classe.</div>
+
+      <h3>4. Opérations permises</h3>
+      <div class="box def">Si <span class="f">a ≡ b [n]</span> et <span class="f">c ≡ d [n]</span>, alors :<br>
+        • <span class="f">a + c ≡ b + d [n]</span> et <span class="f">a − c ≡ b − d [n]</span><br>
+        • <span class="f">ac ≡ bd [n]</span> et en particulier <span class="f">λa ≡ λb [n]</span> pour tout λ ∈ ℤ<br>
+        • <span class="f">aᵏ ≡ bᵏ [n]</span> pour tout k ∈ ℕ</div>
+      <p>Preuve du produit (à savoir refaire) : <span class="f">ac − bd = a(c − d) + d(a − b)</span>, somme de deux multiples de n.</p>
+      <div class="box method">Conséquence : dans une somme, un produit ou une puissance, on peut <b>remplacer chaque nombre par son reste</b> (ou par un représentant plus pratique, comme −1) à n'importe quelle étape.</div>
+      <div class="box exm">Reste de 47 × 52 + 13 par 5 : 47 ≡ 2, 52 ≡ 2, 13 ≡ 3, donc 47 × 52 + 13 ≡ 2 × 2 + 3 = 7 ≡ <b>2</b> [5].<br>
+        Reste de 47¹⁰⁰ par 6 : 47 = 48 − 1 ≡ −1 [6], donc 47¹⁰⁰ ≡ (−1)¹⁰⁰ = <b>1</b> [6].</div>
+
+      <h3>5. Ce qui est interdit</h3>
+      <div class="box trap"><b>On ne divise pas</b> une congruence. 2 × 3 ≡ 2 × 8 [10] (6 et 16 ont le même reste) mais 3 ≢ 8 [10].<br>
+        Un produit peut être ≡ 0 sans qu'aucun facteur le soit : 2 × 5 ≡ 0 [10], 4 × 3 ≡ 0 [6].<br>
+        <b>On ne réduit pas l'exposant modulo n</b> : 2¹⁰ ≢ 2³ [7] (2¹⁰ = 1024 ≡ 2 et 2³ = 8 ≡ 1). L'exposant se réduit avec le cycle des puissances (section 6), pas avec n.</div>
+      <p class="muted">Pour aller plus loin : on peut simplifier par c quand c et n sont premiers entre eux (par exemple n premier et c non multiple de n), car c a alors un inverse modulo n.</p>
+
+      <h3>6. Méthode : reste de aᵏ modulo n</h3>
+      <div class="box method">1. Réduire a modulo n.<br>
+        2. Calculer a¹, a², a³… modulo n (chaque fois : résultat précédent × a, puis réduire) jusqu'à trouver <b>1</b> (ou −1).<br>
+        3. Si aᵖ ≡ 1, faire la division euclidienne <span class="f">k = p × q + r</span>.<br>
+        4. Conclure : <span class="f">aᵏ = (aᵖ)^q × aʳ ≡ 1^q × aʳ = aʳ [n]</span>.</div>
+      <div class="box exm"><b>2¹⁰⁰ modulo 7.</b><br>
+        <div class="tscroll"><table class="tt"><tr><th>k</th><td>1</td><td>2</td><td>3</td></tr><tr><th>2ᵏ mod 7</th><td>2</td><td>4</td><td>8 ≡ <b>1</b></td></tr></table></div>
+        2³ ≡ 1 [7] et 100 = 3 × 33 + 1, donc 2¹⁰⁰ = (2³)³³ × 2 ≡ 1³³ × 2 = <b>2</b> [7].</div>
+      <div class="box exm"><b>3²⁰²⁶ modulo 5.</b> 3¹ ≡ 3, 3² = 9 ≡ 4, 3³ ≡ 4 × 3 = 12 ≡ 2, 3⁴ ≡ 2 × 3 = 6 ≡ <b>1</b> [5].<br>
+        2026 = 4 × 506 + 2, donc 3²⁰²⁶ = (3⁴)⁵⁰⁶ × 3² ≡ 9 ≡ <b>4</b> [5].</div>
+      <div class="box exm"><b>Dernier chiffre de 7²⁰²⁶</b> = reste modulo 10. 7, 49 ≡ 9, 9 × 7 = 63 ≡ 3, 3 × 7 = 21 ≡ <b>1</b> [10].<br>
+        2026 = 4 × 506 + 2, donc 7²⁰²⁶ ≡ 7² ≡ <b>9</b> [10] : le dernier chiffre est 9.</div>
+      <div class="box exm"><b>Avec −1 :</b> 10 ≡ −1 [11], donc 10ᵏ ≡ (−1)ᵏ [11] : 1 si k est pair, −1 ≡ 10 si k est impair.</div>
+
+      <h3>7. Tableaux de restes (preuves « pour tout n »)</h3>
+      <div class="box method">Pour montrer une propriété pour tout n ∈ ℤ : on fait un tableau avec <b>tous les restes possibles</b> de n modulo m (une colonne par reste), on calcule l'expression dans chaque colonne, et on conclut.</div>
+      <div class="box exm"><b>n(n + 1) est toujours pair</b> (modulo 2) :
+        <div class="tscroll"><table class="tt"><tr><th>n ≡</th><td>0</td><td>1</td></tr><tr><th>n + 1 ≡</th><td>1</td><td>2 ≡ 0</td></tr><tr><th>n(n + 1) ≡</th><td><b>0</b></td><td><b>0</b></td></tr></table></div>
+        Dans les deux cas n(n + 1) ≡ 0 [2] : il est pair.</div>
+      <div class="box exm"><b>Carrés modulo 4</b> :
+        <div class="tscroll"><table class="tt"><tr><th>n ≡</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>n² ≡</th><td>0</td><td>1</td><td>4 ≡ 0</td><td>9 ≡ 1</td></tr></table></div>
+        Un carré est toujours ≡ 0 ou 1 [4], jamais 2 ou 3. Donc a² + b² ≡ 0, 1 ou 2 [4], jamais 3 : <b>2027 (≡ 3 [4]) n'est pas une somme de deux carrés</b>.</div>
+      <div class="box exm"><b>n(n + 1)(n + 2) est divisible par 3</b> :
+        <div class="tscroll"><table class="tt"><tr><th>n ≡</th><td>0</td><td>1</td><td>2</td></tr><tr><th>n(n+1)(n+2) ≡</th><td>0 × 1 × 2 = 0</td><td>1 × 2 × 3 ≡ 0</td><td>2 × 3 × 4 ≡ 0</td></tr></table></div>
+        Avec « n(n + 1) pair », on obtient : le produit de 3 entiers consécutifs est divisible par 6.</div>
+      <div class="box exm"><b>n² + 1 n'est jamais divisible par 3</b> : n² ≡ 0, 1, 1 (pour n ≡ 0, 1, 2), donc n² + 1 ≡ 1, 2, 2 [3], jamais 0.<br>
+        <b>Carrés modulo 5</b> : n ≡ 0, 1, 2, 3, 4 donne n² ≡ 0, 1, 4, 4, 1. Donc 5 | n² + 1 ⇔ n² ≡ 4 ⇔ <b>n ≡ 2 ou 3 [5]</b>.</div>
+
+      <h3>8. Critères de divisibilité</h3>
+      <p>On écrit N = a<sub>k</sub>…a₁a₀ en base 10 : <span class="f">N = a₀ + a₁ × 10 + a₂ × 10² + …</span>, puis on réduit les puissances de 10.</p>
+      <div class="tscroll"><table class="tt">
+        <tr><th>Diviseur</th><th>Congruence clé</th><th>Critère</th></tr>
+        <tr><td>2, 5, 10</td><td class="f">10 ≡ 0</td><td>dernier chiffre</td></tr>
+        <tr><td>4 (et 25)</td><td class="f">100 ≡ 0</td><td>nombre formé par les 2 derniers chiffres</td></tr>
+        <tr><td>8</td><td class="f">1000 ≡ 0</td><td>3 derniers chiffres</td></tr>
+        <tr><td>3 et 9</td><td class="f">10 ≡ 1 donc 10ᵏ ≡ 1</td><td><b>N ≡ somme des chiffres</b></td></tr>
+        <tr><td>11</td><td class="f">10 ≡ −1 donc 10ᵏ ≡ (−1)ᵏ</td><td>N ≡ a₀ − a₁ + a₂ − … (somme alternée en partant de la droite)</td></tr>
+      </table></div>
+      <div class="box exm">N = 7 425 : 7 + 4 + 2 + 5 = 18 ≡ 0 [9], donc 9 | N. 5 − 2 + 4 − 7 = 0, donc 11 | N (7 425 = 11 × 675).<br>
+        123 456 : somme des chiffres 21 ≡ 3 [9], donc 123 456 ≡ 3 [9]. Somme alternée 6 − 5 + 4 − 3 + 2 − 1 = 3, donc 123 456 ≡ 3 [11].</div>
+      <div class="box trap">Le critère de 9 donne le <b>reste</b>, pas seulement « divisible ou non » : N ≡ somme de ses chiffres [9]. Pour 4, ce sont les deux derniers chiffres, pas la somme.</div>
+
+      <h3>9. Exercices corrigés type devoir</h3>
+      <div class="box exm"><b>Ex. 1.</b> Reste de 1357 × 2468 par 9.<br>
+        1 + 3 + 5 + 7 = 16 ≡ 7 et 2 + 4 + 6 + 8 = 20 ≡ 2, donc le produit ≡ 7 × 2 = 14 ≡ <b>5</b> [9].</div>
+      <div class="box exm"><b>Ex. 2.</b> Montrer que pour tout n ∈ ℕ, 7 | 3²ⁿ − 2ⁿ.<br>
+        3²ⁿ = (3²)ⁿ = 9ⁿ et 9 ≡ 2 [7], donc 9ⁿ ≡ 2ⁿ [7], donc 3²ⁿ − 2ⁿ ≡ 2ⁿ − 2ⁿ = 0 [7]. ∎</div>
+      <div class="box exm"><b>Ex. 3.</b> Reste de 2²⁰²⁶ + 3²⁰²⁶ par 5.<br>
+        2⁴ = 16 ≡ 1 et 3⁴ = 81 ≡ 1 [5]. 2026 = 4 × 506 + 2. Donc 2²⁰²⁶ ≡ 2² = 4 et 3²⁰²⁶ ≡ 3² = 9 ≡ 4. Somme ≡ 8 ≡ <b>3</b> [5].</div>
+      <div class="box exm"><b>Ex. 4.</b> Résoudre 3x ≡ 2 [7].<br>
+        Tableau : x ≡ 0, 1, 2, 3, 4, 5, 6 donne 3x ≡ 0, 3, 6, <b>2</b>, 5, 1, 4. Une seule solution : <b>x ≡ 3 [7]</b>, soit x = 3 + 7k, k ∈ ℤ.<br>
+        Autre méthode : 3 × 5 = 15 ≡ 1 [7] (5 est l'inverse de 3), on multiplie par 5 : x ≡ 10 ≡ 3 [7].</div>
+      <div class="box exm"><b>Ex. 5.</b> Reste de 5²⁰²⁶ par 7.<br>
+        5¹ ≡ 5, 5² = 25 ≡ 4, 5³ ≡ 20 ≡ 6, 5⁴ ≡ 30 ≡ 2, 5⁵ ≡ 10 ≡ 3, 5⁶ ≡ 15 ≡ <b>1</b> [7]. 2026 = 6 × 337 + 4, donc 5²⁰²⁶ ≡ 5⁴ ≡ <b>2</b> [7].<br>
+        Raccourci : 5³ ≡ 6 ≡ −1, donc 5⁶ ≡ 1, même cycle.</div>
+      <div class="box exm"><b>Ex. 6.</b> Montrer que n³ − n est divisible par 6.<br>
+        n³ − n = (n − 1)n(n + 1) : produit de 3 entiers consécutifs, donc divisible par 2 et par 3 (section 7), donc par 6.<br>
+        Version tableau modulo 3 : n ≡ 0, 1, 2 donne n³ − n ≡ 0, 0, 8 − 2 = 6 ≡ 0.</div>
+    </article>
+  </section>
+
   <!-- ============ FICHE CHAPITRE 4 ============ -->
   <section id="tab-f4" role="tabpanel" hidden>
     <article class="sheet fiche" data-doc="f4">
@@ -5708,7 +5825,7 @@ const SUBJECTS={
    {key:"algomix",tag:"Algorithmique",title:"Comme à l'éval du 9/11",desc:"12 questions mélangées, avec des traces d'algorithmes",bank:()=>BANK.algo,gens:["algoSearch","algoSum","algoRepeat","algoTrace","algoBool","algoMorgan"],n:12},
    {key:"cmix",tag:"Spécial devoir",title:"Comme au devoir (hypothèse C)",desc:"12 questions : cours de C et programmes à exécuter de tête",bank:()=>BANK.clang,gens:["cExpr","cDiv","cLoop","cPrintf","cPtr","cTree","cBst","cStack"],n:12}],
   gendecks:[{key:"g-cexpr",tag:"Générées",title:"C : expressions",desc:"++, −−, +=, division entière, %, cast",gens:["cExpr","cDiv"]},{key:"g-cloop",tag:"Générées",title:"C : boucles et printf",desc:"break, continue, largeur et précision",gens:["cLoop","cPrintf"]},{key:"g-cptr",tag:"Générées",title:"C : pointeurs",desc:"*p, &a, que valent les variables ?",gens:["cPtr"]},{key:"g-csd",tag:"Générées",title:"Piles, files, arbres",desc:"Contenu final, parcours, ABR",gens:["cStack","cTree","cBst"]},{key:"g-atrace",tag:"Générées",title:"Traces d'exécution",desc:"Que vaut la variable à la fin ?",gens:["algoTrace","algoSum","algoSearch"]},{key:"g-aloop",tag:"Générées",title:"Compter les tours",desc:"pour, tq, repeter",gens:["algoLoop","algoRepeat"]},{key:"g-abool",tag:"Générées",title:"Booléens et De Morgan",desc:"Évaluer une condition, écrire sa négation",gens:["algoBool","algoMorgan"]},{key:"g-amatch",tag:"Générées",title:"Associer les paires",desc:"Paramètres, boucles, opérateurs, cas parmi",gens:["matchAlgo","algoDivMod","algoCas"]}]},
- r106:{code:"R1.06",name:"Maths discrètes",exam:"2026-11-23T08:30",exlabel:"Devoir 2 lun. 23/11 · 8 h 30",scope:"Chap. 3 Relations & Chap. 4 Divisibilité",tabs:[["dv","Fiche devoir 2"],["f3","Cours : Relations"],["f4","Cours : Divisibilité"],["f1","Cours : Logique"],["f2","Cours : Ensembles"],["fx","Résumé express"]],decks:DECKS2.concat(DECKS,[DEVOIR2]),gendecks:GENDECKS2.concat(GENDECKS)},
+ r106:{code:"R1.06",name:"Maths discrètes",exam:"2026-11-23T08:30",exlabel:"Devoir 2 lun. 23/11 · 8 h 30",scope:"Chap. 3 Relations & Chap. 4 Divisibilité",tabs:[["dv","Fiche devoir 2"],["f3","Cours : Relations"],["f4","Cours : Divisibilité"],["cg","Cours : Congruences"],["f1","Cours : Logique"],["f2","Cours : Ensembles"],["fx","Résumé express"]],decks:DECKS2.concat(DECKS,[DEVOIR2]),gendecks:GENDECKS2.concat(GENDECKS)},
  r105:{code:"R1.05",name:"Bases de données",exam:"2026-10-20T08:00",exlabel:"Pas d'éval prévue pour l'instant",scope:"MCD, cardinalités, DF, passage au MLD (sans document)",tabs:[["b1","Cours : MCD"],["b2","Cours : MCD → MLD"],["b3","Corrections TD / TP / annales"],["bx","Fiche de révision"]],
   decks:[{key:"bdd",tag:"Cours",title:"Cardinalités et règles",desc:"Lire les cardinalités, type d'association, où va la clé étrangère",bank:()=>BANK.bdd,gens:["assoc","mldFK","matchBDD"]},
    {key:"bddeval",tag:"Comme à l'évaluation",title:"Exercices complets",desc:"Énoncé → cardinalités → schéma relationnel, corrigé comme les annales (3 exercices)",bank:()=>[],gens:["evalBDD"],n:3},
